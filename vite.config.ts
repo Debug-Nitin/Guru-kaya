@@ -8,8 +8,15 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
+  server: {
+    proxy: {
+      // Dev-only proxy to avoid browser CORS when testing Sarvam AI locally
+      '/api/sarvam': {
+        target: 'https://api.sarvam.ai',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/sarvam/, ''),
+      },
+    },
+  },
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
 })

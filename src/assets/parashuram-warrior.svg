@@ -1,0 +1,448 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none">
+  <!-- Subtle saffron halo aura behind Guru Parashuram -->
+  <circle cx="202" cy="112" r="76" fill="#E58A3C" fill-opacity="0.11" />
+  <circle cx="202" cy="112" r="60" stroke="#E58A3C" stroke-width="1.4" stroke-dasharray="4 6" stroke-opacity="0.45" />
+  <circle cx="202" cy="112" r="92" stroke="#1F1C18" stroke-width="0.9" stroke-opacity="0.12" />
+
+  <!-- Ground shadow -->
+  <ellipse cx="195" cy="451" rx="112" ry="12" fill="#1F1C18" fill-opacity="0.12" />
+  <path d="M98 450C140 446 250 446 292 450" stroke="#1F1C18" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round" />
+
+  <!-- ===== PARASHU (BATTLE AXE) - BEHIND & IN RIGHT HAND ===== -->
+  <g id="parashu">
+    <!-- Long wooden axe shaft -->
+    <path
+      d="M114 438L108 112"
+      stroke="#1F1C18"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+    <path
+      d="M114 438L108 112"
+      stroke="#9C7A58"
+      stroke-width="5.6"
+      stroke-linecap="round"
+    />
+    <!-- Wood grain / highlight line -->
+    <path
+      d="M112.5 430L106.8 118"
+      stroke="#C9A882"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-opacity="0.65"
+    />
+    <!-- Bottom metal ferrule / pommel -->
+    <path
+      d="M108.5 432L119.5 431.8L116 446.5L112 446.5L108.5 432Z"
+      fill="#3F3830"
+      stroke="#1F1C18"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- Decorative saffron wraps near head & grip -->
+    <path d="M103.5 152L113.5 151.8" stroke="#E58A3C" stroke-width="4" stroke-linecap="round" />
+    <path d="M103.8 160L113.8 159.8" stroke="#E58A3C" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M103.8 167L113.8 166.8" stroke="#1F1C18" stroke-width="2" stroke-linecap="round" />
+    <path d="M105.5 232L115.5 231.8" stroke="#E58A3C" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M105.7 239L115.7 238.8" stroke="#E58A3C" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Top spear finial -->
+    <path
+      d="M108 106L100 66L108 42L116 66L108 106Z"
+      fill="#D8D1C5"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <path d="M108 45L108 98" stroke="#1F1C18" stroke-width="1.4" stroke-opacity="0.55" />
+
+    <!-- Rear counter-spike -->
+    <path
+      d="M113 108L138 96L130 112L142 122L113 124Z"
+      fill="#B8AEA0"
+      stroke="#1F1C18"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Axe socket collar -->
+    <rect
+      x="98"
+      y="102"
+      width="20"
+      height="34"
+      rx="4"
+      fill="#52493F"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+    />
+    <line x1="99" y1="114" x2="117" y2="114" stroke="#E58A3C" stroke-width="2.2" />
+    <line x1="99" y1="124" x2="117" y2="124" stroke="#E58A3C" stroke-width="2.2" />
+
+    <!-- Iconic broad crescent Parashu blade -->
+    <path
+      d="M98 108C79 98 63 82 54 62C33 94 31 150 56 184C69 166 84 148 99 135Z"
+      fill="#E8E2D7"
+      stroke="#1F1C18"
+      stroke-width="2.8"
+      stroke-linejoin="round"
+    />
+    <!-- Inner engraved bevel -->
+    <path
+      d="M94 114C78 107 65 95 57 79C43 105 42 142 59 169C69 154 81 140 94 130Z"
+      fill="#D3CABB"
+      stroke="#1F1C18"
+      stroke-width="1.3"
+      stroke-opacity="0.55"
+    />
+    <!-- Sharp saffron-tinted cutting edge sheen -->
+    <path
+      d="M54 64C34 95 33 149 56 182"
+      stroke="#E58A3C"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-opacity="0.7"
+    />
+    <path
+      d="M57 73C41 101 40 144 59 172"
+      stroke="#FFFDF9"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-opacity="0.75"
+    />
+    <!-- Etched crescent emblem on blade -->
+    <path
+      d="M72 108C62 115 62 132 72 139C67 132 67 115 72 108Z"
+      fill="#E58A3C"
+      fill-opacity="0.8"
+    />
+    <!-- Hanging tassel from socket -->
+    <path d="M114 136C122 148 124 161 120 176" stroke="#1F1C18" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M120 174L115 190L121 188L125 192L122 175Z" fill="#E58A3C" stroke="#1F1C18" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+
+  <!-- ===== WARRIOR BODY & POSTURE ===== -->
+  <g id="warrior">
+    <!-- Flowing back sash / shawl tail -->
+    <path
+      d="M235 162C256 178 278 214 282 262C284 289 275 316 266 336L242 324C250 296 254 268 248 240C243 216 234 196 226 184Z"
+      fill="#E58A3C"
+      fill-opacity="0.88"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M255 212C266 236 271 268 265 302"
+      stroke="#1F1C18"
+      stroke-width="1.3"
+      stroke-opacity="0.45"
+      stroke-linecap="round"
+    />
+
+    <!-- Flowing back hair locks -->
+    <path
+      d="M178 96C166 112 162 134 166 154L184 150C181 136 182 120 188 106Z"
+      fill="#2B2621"
+      stroke="#1F1C18"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M226 96C238 112 241 134 236 154L218 150C222 136 222 120 216 106Z"
+      fill="#2B2621"
+      stroke="#1F1C18"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Strong left leg (viewer right) -->
+    <path
+      d="M228 338L244 402L254 436L230 440L218 402L204 344Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Left foot -->
+    <path
+      d="M230 436L255 434L274 445C276 447 274 451 269 451L230 450C227 450 227 443 230 436Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.3"
+      stroke-linejoin="round"
+    />
+    <!-- Sandal strap -->
+    <path d="M232 439L255 438" stroke="#E58A3C" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M244 438L259 449" stroke="#1F1C18" stroke-width="1.6" stroke-linecap="round" />
+
+    <!-- Strong right leg (viewer left) -->
+    <path
+      d="M172 342L166 402L158 436L182 438L192 400L198 342Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Right foot -->
+    <path
+      d="M158 435L183 436L185 449C185 451 182 451 178 451L142 450C138 450 137 446 141 444L158 435Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.3"
+      stroke-linejoin="round"
+    />
+    <!-- Sandal strap -->
+    <path d="M158 438L182 439" stroke="#E58A3C" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M167 439L153 449" stroke="#1F1C18" stroke-width="1.6" stroke-linecap="round" />
+
+    <!-- Traditional draped Dhoti -->
+    <path
+      d="M160 258C152 292 146 336 144 374C162 380 180 378 196 368C199 354 202 338 205 328C210 340 214 356 218 370C234 378 250 378 264 368C262 330 256 286 244 256Z"
+      fill="#FBF8F3"
+      stroke="#1F1C18"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <!-- Dhoti subtle shading folds -->
+    <path d="M170 264C166 298 162 336 160 372" stroke="#1F1C18" stroke-width="1.4" stroke-opacity="0.45" />
+    <path d="M184 268C182 300 179 334 176 366" stroke="#1F1C18" stroke-width="1.2" stroke-opacity="0.32" />
+    <path d="M236 264C240 298 244 334 246 368" stroke="#1F1C18" stroke-width="1.4" stroke-opacity="0.45" />
+    <path d="M222 268C226 298 229 332 232 365" stroke="#1F1C18" stroke-width="1.2" stroke-opacity="0.32" />
+    <!-- Saffron hem border -->
+    <path
+      d="M145 366C162 372 179 370 196 360"
+      stroke="#E58A3C"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+    <path
+      d="M218 362C233 369 249 369 263 360"
+      stroke="#E58A3C"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+    <!-- Center pleated front drape (kachcha/patka) -->
+    <path
+      d="M192 262L216 262L224 342L204 360L184 340Z"
+      fill="#F3ECE0"
+      stroke="#1F1C18"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <path d="M198 268L194 342" stroke="#1F1C18" stroke-width="1.2" stroke-opacity="0.4" />
+    <path d="M204 268L204 352" stroke="#1F1C18" stroke-width="1.3" stroke-opacity="0.5" />
+    <path d="M210 268L215 342" stroke="#1F1C18" stroke-width="1.2" stroke-opacity="0.4" />
+
+    <!-- Waist saffron sash (kamarbandh) -->
+    <path
+      d="M158 242C184 252 222 252 246 240L248 262C222 274 184 274 156 262Z"
+      fill="#E58A3C"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <path d="M162 252C186 261 220 261 244 250" stroke="#FFFDF9" stroke-width="1.4" stroke-opacity="0.55" />
+    <!-- Hanging sash tie knot -->
+    <path
+      d="M194 258C194 250 212 250 212 258L216 270C208 274 198 274 190 270Z"
+      fill="#D4782B"
+      stroke="#1F1C18"
+      stroke-width="2"
+    />
+
+    <!-- Muscular Upper Torso -->
+    <path
+      d="M152 162C168 148 186 142 202 142C218 142 236 148 252 162C256 184 249 216 244 242C220 252 186 252 160 242C155 216 148 184 152 162Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <!-- Subtle chest & core definition sketch lines -->
+    <path d="M168 188C178 197 194 197 200 186" stroke="#1F1C18" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6" />
+    <path d="M236 188C226 197 210 197 204 186" stroke="#1F1C18" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6" />
+    <path d="M202 192L202 236" stroke="#1F1C18" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.35" />
+    <path d="M188 210C196 213 208 213 216 210" stroke="#1F1C18" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.32" />
+    <path d="M190 226C197 229 207 229 214 226" stroke="#1F1C18" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.32" />
+
+    <!-- Sacred thread (Janeu) -->
+    <path
+      d="M174 148C194 180 218 212 242 236"
+      stroke="#FFFDF9"
+      stroke-width="4.2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M174 148C194 180 218 212 242 236"
+      stroke="#1F1C18"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Rudraksha garland around neck & chest -->
+    <path
+      d="M178 144C178 176 190 202 202 204C214 202 226 176 226 144"
+      stroke="#6B442A"
+      stroke-width="4.6"
+      stroke-linecap="round"
+      stroke-dasharray="0.5 7.5"
+    />
+    <path
+      d="M178 144C178 176 190 202 202 204C214 202 226 176 226 144"
+      stroke="#1F1C18"
+      stroke-width="1.1"
+      stroke-opacity="0.45"
+    />
+    <!-- Rudraksha choker -->
+    <path
+      d="M182 145C192 156 212 156 222 145"
+      stroke="#6B442A"
+      stroke-width="5"
+      stroke-linecap="round"
+      stroke-dasharray="0.5 6.8"
+    />
+
+    <!-- Right shoulder & arm gripping the Parashu shaft -->
+    <path
+      d="M155 158C136 168 124 188 124 214C124 222 126 228 129 234L150 226C149 214 150 200 156 188Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Right forearm reaching left to grip shaft -->
+    <path
+      d="M148 218L116 214L114 234L146 240C151 236 152 225 148 218Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Right armlet & wristband -->
+    <path d="M130 189C138 193 146 194 153 190" stroke="#E58A3C" stroke-width="4" stroke-linecap="round" />
+    <path d="M124 215L122 234" stroke="#E58A3C" stroke-width="4" stroke-linecap="round" />
+    <!-- Right hand clenched around Parashu shaft -->
+    <rect
+      x="100"
+      y="208"
+      width="20"
+      height="26"
+      rx="8"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+    />
+    <line x1="102" y1="216" x2="118" y2="216" stroke="#1F1C18" stroke-width="1.5" />
+    <line x1="102" y1="223" x2="118" y2="223" stroke="#1F1C18" stroke-width="1.5" />
+    <line x1="102" y1="229" x2="117" y2="229" stroke="#1F1C18" stroke-width="1.4" />
+
+    <!-- Left shoulder & arm poised confidently at hip -->
+    <path
+      d="M248 158C268 168 282 190 282 218C282 238 272 256 256 266L242 250C252 242 258 230 258 216C258 202 254 190 246 184Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Left armlet -->
+    <path d="M250 189C258 193 266 194 274 189" stroke="#E58A3C" stroke-width="4" stroke-linecap="round" />
+    <!-- Left wristband -->
+    <path d="M249 246L261 258" stroke="#E58A3C" stroke-width="4.2" stroke-linecap="round" />
+    <!-- Left clenched fist near waist sash -->
+    <path
+      d="M246 250C254 248 262 256 258 266C254 274 242 272 238 264C236 258 240 251 246 250Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <path d="M244 257L254 261" stroke="#1F1C18" stroke-width="1.4" stroke-linecap="round" />
+
+    <!-- ===== HEAD, JATA (HAIR BUN) & BEARD ===== -->
+    <!-- Neck -->
+    <path
+      d="M188 124L188 148C196 154 208 154 216 148L216 124Z"
+      fill="#E3CEB4"
+      stroke="#1F1C18"
+      stroke-width="2.2"
+    />
+
+    <!-- Top knot / Jata -->
+    <path
+      d="M185 68C184 52 192 42 202 42C212 42 220 52 219 68Z"
+      fill="#2B2621"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+    <!-- Rudraksha / saffron band tying Jata -->
+    <path
+      d="M185 66C196 71 208 71 219 66"
+      stroke="#E58A3C"
+      stroke-width="4.2"
+      stroke-linecap="round"
+    />
+    <path d="M189 56C196 52 208 52 215 56" stroke="#574E45" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Ears -->
+    <path d="M174 96C167 96 167 112 175 114" fill="#EAD9C3" stroke="#1F1C18" stroke-width="2" />
+    <path d="M230 96C237 96 237 112 229 114" fill="#EAD9C3" stroke="#1F1C18" stroke-width="2" />
+
+    <!-- Head shape -->
+    <path
+      d="M175 94C175 72 187 64 202 64C217 64 229 72 229 94C229 118 218 134 202 134C186 134 175 118 175 94Z"
+      fill="#EAD9C3"
+      stroke="#1F1C18"
+      stroke-width="2.4"
+    />
+
+    <!-- Hair crown -->
+    <path
+      d="M174 92C172 74 185 61 202 61C219 61 232 74 230 92C225 79 216 74 202 74C188 74 179 79 174 92Z"
+      fill="#2B2621"
+      stroke="#1F1C18"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sacred Tripundra / Tilak on forehead -->
+    <path d="M192 82C198 84 206 84 212 82" stroke="#1F1C18" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.55" />
+    <path d="M193 86C198 87.5 206 87.5 211 86" stroke="#1F1C18" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.55" />
+    <circle cx="202" cy="85.5" r="2.6" fill="#D45724" />
+
+    <!-- Determined warrior brows & calm focused eyes -->
+    <path d="M184 94L196 97" stroke="#1F1C18" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M220 94L208 97" stroke="#1F1C18" stroke-width="2.3" stroke-linecap="round" />
+    <ellipse cx="191" cy="101" rx="2.6" ry="2" fill="#1F1C18" />
+    <ellipse cx="213" cy="101" rx="2.6" ry="2" fill="#1F1C18" />
+    <!-- Subtle eye gleam -->
+    <circle cx="192" cy="100.3" r="0.8" fill="#FFFDF9" />
+    <circle cx="214" cy="100.3" r="0.8" fill="#FFFDF9" />
+
+    <!-- Nose bridge -->
+    <path d="M202 98L200 110L205 111" stroke="#1F1C18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Full sage beard & mustache -->
+    <path
+      d="M174 106C174 128 184 148 194 156L202 162L210 156C220 148 230 128 230 106C226 116 218 122 202 122C186 122 178 116 174 106Z"
+      fill="#2B2621"
+      stroke="#1F1C18"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <!-- Beard texture lines -->
+    <path d="M188 128C189 138 193 146 197 151" stroke="#574E45" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M202 129L202 156" stroke="#574E45" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M216 128C215 138 211 146 207 151" stroke="#574E45" stroke-width="1.3" stroke-linecap="round" />
+    <!-- Mustache -->
+    <path
+      d="M187 118C194 114 199 114 202 117C205 114 210 114 217 118"
+      stroke="#1F1C18"
+      stroke-width="3.2"
+      stroke-linecap="round"
+    />
+    <!-- Composed lip line -->
+    <path d="M196 121C200 122.5 204 122.5 208 121" stroke="#B68B73" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+</svg>
