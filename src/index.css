@@ -1,13 +1,103 @@
+:root {
+  --bg-parchment: #fbf8f3;
+  --bg-parchment-deep: #f4eee4;
+  --bg-surface: #ffffff;
+  --bg-input: #fffdf9;
+
+  --ink: #1f1c18;
+  --ink-secondary: #3f3830;
+  --ink-muted: #655c51;
+
+  --border-ink: #292524;
+  --border-subtle: #d5ccc0;
+  --border-focus: #c96f24;
+
+  --saffron: #e58a3c;
+  --saffron-hover: #d4782b;
+  --saffron-active: #bf681f;
+  --saffron-soft: #fdf1e3;
+
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+
+  --success: #166534;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 10px 28px -12px rgba(31, 28, 24, 0.14),
+    4px 4px 0 rgba(31, 28, 24, 0.08);
+  --shadow-btn: 0 2px 0 rgba(31, 28, 24, 0.85);
+
+  --transition-fast: 160ms ease;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-parchment);
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    sans-serif;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-parchment);
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(229, 138, 60, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(229, 138, 60, 0.07) 0%, transparent 38%);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
