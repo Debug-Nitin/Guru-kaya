@@ -1,0 +1,60 @@
+.gk-signup-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gk-signup-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4.5vw, 56px)
+    max(24px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+}
+
+.gk-signup-grid {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(340px, 420px);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.gk-signup-card-col {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+@media (max-width: 959px) {
+  .gk-signup-main {
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+
+  .gk-signup-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 24px;
+  }
+
+  .gk-signup-card-col {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .gk-signup-main {
+    padding: 16px max(16px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .gk-signup-grid {
+    gap: 18px;
+  }
+}
