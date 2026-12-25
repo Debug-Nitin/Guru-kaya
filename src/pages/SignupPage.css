@@ -17,11 +17,11 @@
 
 .gk-signup-grid {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(340px, 420px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(350px, 412px);
   align-items: center;
-  gap: clamp(28px, 4.5vw, 64px);
+  gap: clamp(24px, 4vw, 52px);
 }
 
 .gk-signup-card-col {
