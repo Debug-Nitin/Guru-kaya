@@ -1,3 +1,5 @@
+import { apiFetch } from './apiClient'
+
 export interface ChatTurn {
   role: 'user' | 'assistant'
   content: string
@@ -15,19 +17,6 @@ interface BackendChatResponse {
   error?: string
 }
 
-function getChatEndpoint(): string {
-  const baseUrl = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
-  return `${baseUrl}/api/chat`
-}
-
-function buildMockReply(userMessage: string, note: string): ChatReply {
-  return {
-    text: `Placeholder response for: "${userMessage}" (client-side mock fallback).`,
-    source: 'mock',
-    note,
-  }
-}
-
 export async function sendChatMessage(
   userMessage: string,
   history: ChatTurn[] = [],
@@ -38,44 +27,39 @@ export async function sendChatMessage(
   ]
 
   try {
-    const response = await fetch(getChatEndpoint(), {
+    const response = await apiFetch('/api/chat', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
       body: JSON.stringify({ messages }),
     })
 
     const data = (await response.json().catch(() => ({}))) as BackendChatResponse
 
     if (!response.ok) {
-      const reason = data.error || `HTTP ${response.status}`
-      return buildMockReply(
-        userMessage,
-        `Backend chat error (${reason}) — showing mock response.`,
-      )
+      const reason = data.error ?? `HTTP ${response.status}`
+      return {
+        text: `Could not reach Guru AI (${reason}). Please try again.`,
+        source: 'mock',
+        note: reason,
+      }
     }
 
     const reply = data.reply?.trim()
     if (!reply) {
-      return buildMockReply(
-        userMessage,
-        'Backend returned an empty reply — showing mock response.',
-      )
+      return {
+        text: 'Guru AI returned an empty reply. Please try again.',
+        source: 'mock',
+        note: 'Empty reply from backend.',
+      }
     }
 
-    return {
-      text: reply,
-      source: 'sarvam',
-    }
+    return { text: reply, source: 'sarvam' }
   } catch (error) {
     const reason =
-      error instanceof Error && error.message
-        ? error.message
-        : 'Backend unreachable'
-    return buildMockReply(
-      userMessage,
-      `Could not reach backend API (${reason}) — showing mock response.`,
-    )
+      error instanceof Error ? error.message : 'Backend unreachable'
+    return {
+      text: `Could not reach Guru AI (${reason}). Check that the backend is running.`,
+      source: 'mock',
+      note: reason,
+    }
   }
 }
