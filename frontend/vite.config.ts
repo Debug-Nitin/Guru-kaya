@@ -10,11 +10,10 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Dev-only proxy to avoid browser CORS when testing Sarvam AI locally
-      '/api/sarvam': {
-        target: 'https://api.sarvam.ai',
+      // Forward /api requests to the local Express backend during development
+      '/api': {
+        target: 'http://localhost:3001',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/sarvam/, ''),
       },
     },
   },

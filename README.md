@@ -1,35 +1,37 @@
-# React + TypeScript + Vite
+# Guru Kaya
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Monorepo with a Vite + React + TypeScript frontend and an Express (ESM) backend deployed separately on Vercel.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+guru-kaya/
+├── frontend/   # Vite + React + TypeScript UI
+└── backend/    # Express API (Sarvam AI proxy & future auth/DB routes)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Local Development
+
+### 1. Backend
+```bash
+cd backend
+cp .env.example .env   # Add your SARVAM_API_KEY
+npm install
+npm run dev            # Runs on http://localhost:3001
+```
+
+### 2. Frontend
+```bash
+cd frontend
+npm install
+npm run dev            # Runs on http://localhost:5173 (proxies /api -> localhost:3001)
+```
+
+## Deploying on Vercel (2 Projects, 1 Repo)
+
+1. **Backend project**
+   - **Root Directory:** `backend`
+   - **Environment Variables:** `SARVAM_API_KEY`, `FRONTEND_URL` (your deployed frontend URL, comma-separated if multiple)
+2. **Frontend project**
+   - **Root Directory:** `frontend` (Vite preset)
+   - **Environment Variables:** `VITE_API_URL` (your deployed backend URL, without a trailing slash)

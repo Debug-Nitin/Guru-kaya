@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import sendIcon from '../assets/icons/send.svg'
 import { Header } from '../components/Header'
-import { sendSarvamChat, type ChatTurn } from '../services/sarvamChat'
+import { sendChatMessage, type ChatTurn } from '../services/chatApi'
 import type { UserProfile } from '../types/auth'
 import './WorkspacePlaceholder.css'
 
@@ -51,7 +51,7 @@ export function WorkspacePlaceholder({
     setQuery('')
     setIsLoading(true)
 
-    const reply = await sendSarvamChat(trimmed, history)
+    const reply = await sendChatMessage(trimmed, history)
 
     const assistantMessage: ChatMessage = {
       id: `a-${Date.now()}`,
