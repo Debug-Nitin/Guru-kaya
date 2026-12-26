@@ -14,7 +14,7 @@ export const EXPERIENCE_LEVELS = [
 
 export type AuthMode = 'signup' | 'signin'
 
-export type SocialProvider = 'Google' | 'LinkedIn'
+export type SocialProvider = 'Google'
 
 export interface UserProfile {
   id: string
