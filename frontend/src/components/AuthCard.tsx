@@ -3,20 +3,18 @@ import chevronDownIcon from '../assets/icons/chevron-down.svg'
 import eyeIcon from '../assets/icons/eye.svg'
 import eyeOffIcon from '../assets/icons/eye-off.svg'
 import googleIcon from '../assets/icons/google.svg'
-import linkedinIcon from '../assets/icons/linkedin.svg'
 import {
   DEMO_CREDENTIALS,
   loginUser,
-  loginWithProvider,
   registerUser,
 } from '../services/mockAuth'
 import {
   EXPERIENCE_LEVELS,
   FITNESS_GOALS,
   type AuthMode,
-  type SocialProvider,
   type UserProfile,
 } from '../types/auth'
+import { ComingSoonModal } from './ComingSoonModal'
 import './AuthCard.css'
 
 interface AuthCardProps {
@@ -39,6 +37,7 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
   const [fitnessGoal, setFitnessGoal] = useState('')
   const [experienceLevel, setExperienceLevel] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const [showOAuthModal, setShowOAuthModal] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState('')
 
@@ -115,12 +114,9 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
     onAuthenticated(result.user)
   }
 
-  function handleSocialLogin(provider: SocialProvider) {
+  function handleGoogleClick() {
     setFormError('')
-    const result = loginWithProvider(provider)
-    if (result.ok) {
-      onAuthenticated(result.user)
-    }
+    setShowOAuthModal(true)
   }
 
   return (
@@ -366,21 +362,18 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
           <button
             type="button"
             className="gk-social-btn"
-            aria-label="Sign in with Google"
-            onClick={() => handleSocialLogin('Google')}
+            aria-label="Sign in with Google (coming soon)"
+            onClick={handleGoogleClick}
           >
             <img src={googleIcon} alt="" width={19} height={19} />
           </button>
-          <button
-            type="button"
-            className="gk-social-btn"
-            aria-label="Sign in with LinkedIn"
-            onClick={() => handleSocialLogin('LinkedIn')}
-          >
-            <img src={linkedinIcon} alt="" width={19} height={19} />
-          </button>
         </div>
       </div>
+
+      <ComingSoonModal
+        open={showOAuthModal}
+        onClose={() => setShowOAuthModal(false)}
+      />
     </section>
   )
 }

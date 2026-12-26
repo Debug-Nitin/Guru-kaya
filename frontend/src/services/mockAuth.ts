@@ -2,7 +2,6 @@ import type {
   AuthResult,
   SigninPayload,
   SignupPayload,
-  SocialProvider,
   UserProfile,
 } from '../types/auth'
 
@@ -153,21 +152,6 @@ export function loginUser(payload: SigninPayload): AuthResult {
   }
 
   const profile = toPublicProfile(match)
-  saveSession(profile)
-  return { ok: true, user: profile }
-}
-
-export function loginWithProvider(provider: SocialProvider): AuthResult {
-  const mockEmail =
-    provider === 'Google' ? 'google.warrior@gurukaya.app' : 'linkedin.warrior@gurukaya.app'
-  const profile: UserProfile = {
-    id: `mock-${provider.toLowerCase()}-user`,
-    email: mockEmail,
-    fitnessGoal: 'Build Warrior Strength',
-    experienceLevel: 'Intermediate (6–24 months)',
-    provider,
-    createdAt: new Date().toISOString(),
-  }
   saveSession(profile)
   return { ok: true, user: profile }
 }
