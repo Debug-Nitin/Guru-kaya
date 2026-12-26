@@ -1,4 +1,4 @@
-import { apiFetch } from './apiClient'
+import { getAccessToken } from './apiClient'
 
 export interface ChatTurn {
   role: 'user' | 'assistant'
@@ -17,6 +17,8 @@ interface BackendChatResponse {
   error?: string
 }
 
+const BASE_URL = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
+
 export async function sendChatMessage(
   userMessage: string,
   history: ChatTurn[] = [],
@@ -26,9 +28,22 @@ export async function sendChatMessage(
     { role: 'user', content: userMessage },
   ]
 
+  // Attach the access token if one is in memory (real auth sessions).
+  // The /api/chat route doesn't require auth, so this is optional — it just
+  // allows the backend to log which user sent the request if needed.
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  }
+  const token = getAccessToken()
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
+  }
+
   try {
-    const response = await apiFetch('/api/chat', {
+    const response = await fetch(`${BASE_URL}/api/chat`, {
       method: 'POST',
+      headers,
+      credentials: 'include',
       body: JSON.stringify({ messages }),
     })
 
@@ -54,10 +69,9 @@ export async function sendChatMessage(
 
     return { text: reply, source: 'sarvam' }
   } catch (error) {
-    const reason =
-      error instanceof Error ? error.message : 'Backend unreachable'
+    const reason = error instanceof Error ? error.message : 'Backend unreachable'
     return {
-      text: `Could not reach Guru AI (${reason}). Check that the backend is running.`,
+      text: `Could not reach Guru AI (${reason}). Make sure the backend is running.`,
       source: 'mock',
       note: reason,
     }

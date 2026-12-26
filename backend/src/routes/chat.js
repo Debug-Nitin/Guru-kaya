@@ -1,8 +1,8 @@
 import { Router } from 'express'
-import { SarvamAIClient } from 'sarvamai'
 
 const router = Router()
 
+const SARVAM_ENDPOINT = 'https://api.sarvam.ai/v1/chat/completions'
 const SARVAM_MODEL = 'sarvam-105b'
 const SARVAM_MAX_TOKENS = 2048
 const MAX_HISTORY_MESSAGES = 30
@@ -33,7 +33,7 @@ function sanitizeMessages(input) {
   return cleaned.length > 0 ? cleaned : null
 }
 
-// ── POST /api/chat ────────────────────────────────────────────────────────────
+// ── POST /api/chat ─────────────────────────────────────────────────────────────
 router.post('/', async (req, res) => {
   const apiKey = getSarvamApiKey()
   if (!apiKey) {
@@ -48,15 +48,30 @@ router.post('/', async (req, res) => {
   }
 
   try {
-    const client = new SarvamAIClient({ apiSubscriptionKey: apiKey })
-
-    const response = await client.chat.completions({
-      model: SARVAM_MODEL,
-      messages,
-      max_tokens: SARVAM_MAX_TOKENS,
+    const upstream = await fetch(SARVAM_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'api-subscription-key': apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: SARVAM_MODEL,
+        messages,
+        max_tokens: SARVAM_MAX_TOKENS,
+      }),
     })
 
-    const reply = response.choices?.[0]?.message?.content?.trim()
+    if (!upstream.ok) {
+      const errorText = await upstream.text().catch(() => '')
+      console.error(`Sarvam API error (${upstream.status}):`, errorText.slice(0, 300))
+      res.status(upstream.status).json({
+        error: `Sarvam API returned HTTP ${upstream.status}.`,
+      })
+      return
+    }
+
+    const data = await upstream.json()
+    const reply = data?.choices?.[0]?.message?.content?.trim()
 
     if (!reply) {
       res.status(502).json({ error: 'Sarvam API returned an empty message.' })
@@ -66,10 +81,7 @@ router.post('/', async (req, res) => {
     res.json({ reply, source: 'sarvam' })
   } catch (error) {
     console.error('Sarvam chat error:', error?.message ?? error)
-    const status = error?.status ?? error?.statusCode ?? 502
-    res.status(typeof status === 'number' ? status : 502).json({
-      error: error?.message ?? 'Failed to reach Sarvam AI.',
-    })
+    res.status(502).json({ error: 'Failed to reach Sarvam AI.' })
   }
 })
 
