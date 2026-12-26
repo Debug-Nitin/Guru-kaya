@@ -1,0 +1,114 @@
+.gk-exercise-card {
+  width: 100%;
+  padding: 0;
+  border: 1.6px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  text-align: left;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 3px 0 rgba(31, 28, 24, 0.08);
+  transition: transform var(--transition-fast),
+    box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.gk-exercise-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 rgba(229, 138, 60, 0.35);
+}
+
+.gk-exercise-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-parchment-deep);
+  border-bottom: 1.4px solid var(--border-ink);
+  overflow: hidden;
+}
+
+.gk-exercise-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gk-difficulty-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1.2px solid var(--border-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gk-diff-beginner {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.gk-diff-intermediate {
+  background-color: var(--saffron-soft);
+  color: #9a4a0a;
+}
+
+.gk-diff-advanced {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+.gk-exercise-body {
+  padding: 13px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.gk-exercise-name {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.gk-exercise-meta {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+.gk-exercise-meta span {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.gk-exercise-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gk-exercise-part {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.gk-exercise-cta {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--saffron-active);
+  white-space: nowrap;
+}
