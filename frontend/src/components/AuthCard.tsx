@@ -3,11 +3,7 @@ import chevronDownIcon from '../assets/icons/chevron-down.svg'
 import eyeIcon from '../assets/icons/eye.svg'
 import eyeOffIcon from '../assets/icons/eye-off.svg'
 import googleIcon from '../assets/icons/google.svg'
-import {
-  DEMO_CREDENTIALS,
-  loginUser,
-  registerUser,
-} from '../services/mockAuth'
+import { loginUser, registerUser } from '../services/authApi'
 import {
   EXPERIENCE_LEVELS,
   FITNESS_GOALS,
@@ -16,6 +12,11 @@ import {
 } from '../types/auth'
 import { ComingSoonModal } from './ComingSoonModal'
 import './AuthCard.css'
+
+const DEMO_CREDENTIALS = {
+  email: 'warrior@gurukaya.app',
+  password: 'Parashu@123',
+} as const
 
 interface AuthCardProps {
   onAuthenticated: (user: UserProfile) => void
@@ -40,6 +41,7 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
   const [showOAuthModal, setShowOAuthModal] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const isSignUp = mode === 'signup'
 
@@ -102,16 +104,23 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
 
     if (!validate()) return
 
-    const result = isSignUp
+    setIsSubmitting(true)
+
+    const authCall = isSignUp
       ? registerUser({ email, password, fitnessGoal, experienceLevel })
       : loginUser({ email, password })
 
-    if (!result.ok) {
-      setFormError(result.error)
-      return
-    }
-
-    onAuthenticated(result.user)
+    Promise.resolve(authCall).then((result) => {
+      setIsSubmitting(false)
+      if (!result.ok) {
+        setFormError(result.error)
+        return
+      }
+      onAuthenticated(result.user)
+    }).catch(() => {
+      setIsSubmitting(false)
+      setFormError('Something went wrong. Please try again.')
+    })
   }
 
   function handleGoogleClick() {
@@ -338,8 +347,10 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
           </div>
         )}
 
-        <button type="submit" className="gk-submit-btn">
-          {isSignUp
+        <button type="submit" className="gk-submit-btn" disabled={isSubmitting}>
+          {isSubmitting
+            ? 'Please wait…'
+            : isSignUp
             ? 'Begin Your Sadhana / Register'
             : 'Resume Your Sadhana / Sign In'}
         </button>
