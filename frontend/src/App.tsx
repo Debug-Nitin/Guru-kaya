@@ -1,6 +1,6 @@
 import { useState } from 'react'
+import { ExplorePage } from './pages/ExplorePage'
 import { SignupPage } from './pages/SignupPage'
-import { WorkspacePlaceholder } from './pages/WorkspacePlaceholder'
 import { getSessionUser, logoutUser } from './services/mockAuth'
 import type { UserProfile } from './types/auth'
 
@@ -15,9 +15,7 @@ function App() {
   }
 
   if (currentUser) {
-    return (
-      <WorkspacePlaceholder user={currentUser} onSignOut={handleSignOut} />
-    )
+    return <ExplorePage user={currentUser} onSignOut={handleSignOut} />
   }
 
   return <SignupPage onAuthenticated={setCurrentUser} />

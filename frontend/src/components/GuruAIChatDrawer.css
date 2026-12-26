@@ -1,0 +1,415 @@
+.gk-guru-desktop-rail {
+  width: 310px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 78px;
+  height: calc(100svh - 96px);
+  border: 1.6px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: 3px 3px 0 rgba(31, 28, 24, 0.08);
+}
+
+.gk-guru-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gk-guru-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background-color: var(--bg-parchment);
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+.gk-guru-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gk-guru-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gk-icon-chip {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.gk-icon-chip:hover,
+.gk-icon-chip.is-active {
+  background-color: var(--saffron-soft);
+  border-color: var(--border-ink);
+}
+
+.gk-guru-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--saffron-soft);
+  border-bottom: 1px solid rgba(201, 111, 36, 0.4);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.gk-guru-context-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gk-guru-context-clear {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.gk-guru-context-clear:hover {
+  background-color: rgba(31, 28, 24, 0.08);
+}
+
+.gk-guru-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gk-guru-empty {
+  margin: auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gk-guru-avatar {
+  width: 92px;
+  height: 92px;
+}
+
+.gk-guru-empty-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.gk-guru-starters {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.gk-starter-btn {
+  padding: 8px 10px;
+  border: 1.2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-parchment);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink-secondary);
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.gk-starter-btn:hover {
+  background-color: var(--saffron-soft);
+  border-color: var(--border-ink);
+}
+
+.gk-guru-msg {
+  max-width: 92%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.2px solid var(--border-subtle);
+}
+
+.gk-guru-user {
+  align-self: flex-end;
+  background-color: var(--saffron-soft);
+  border-color: rgba(201, 111, 36, 0.45);
+}
+
+.gk-guru-assistant {
+  align-self: flex-start;
+  background-color: var(--bg-parchment);
+}
+
+.gk-guru-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.gk-guru-msg-role {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.gk-guru-msg-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gk-chat-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+
+.gk-badge-sarvam {
+  color: var(--success);
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.gk-badge-mock {
+  color: var(--ink-muted);
+  background-color: var(--bg-parchment-deep);
+  border-color: var(--border-subtle);
+}
+
+.gk-speak-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.gk-speak-btn:hover {
+  background-color: rgba(31, 28, 24, 0.08);
+}
+
+.gk-guru-msg-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.gk-guru-msg-note {
+  margin: 5px 0 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.gk-guru-msg.is-loading .gk-guru-msg-text {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.gk-voice-error {
+  margin: 0 12px 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-border);
+  background-color: var(--error-bg);
+  color: var(--error);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gk-voice-error button {
+  border: none;
+  background: transparent;
+  color: var(--error);
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 0.76rem;
+}
+
+.gk-listening-banner {
+  margin: 0 12px 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--saffron-soft);
+  border: 1px solid rgba(201, 111, 36, 0.55);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gk-listening-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--error);
+  animation: gk-pulse 1s ease-in-out infinite;
+}
+
+@keyframes gk-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.gk-guru-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  border-top: 1.5px solid var(--border-ink);
+  background-color: var(--bg-parchment);
+}
+
+.gk-mic-btn,
+.gk-guru-send {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.4px solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.gk-mic-btn {
+  background-color: var(--bg-surface);
+}
+
+.gk-mic-btn:hover:not(:disabled) {
+  background-color: var(--saffron-soft);
+}
+
+.gk-mic-btn.is-listening {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+}
+
+.gk-guru-send {
+  background-color: var(--saffron);
+}
+
+.gk-guru-send:hover:not(:disabled) {
+  background-color: var(--saffron-hover);
+}
+
+.gk-mic-btn:disabled,
+.gk-guru-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gk-guru-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1.4px solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.gk-guru-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2.5px rgba(229, 138, 60, 0.22);
+}
+
+/* Mobile / tablet slide-over */
+.gk-guru-mobile-root {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .gk-guru-desktop-rail {
+    display: none;
+  }
+
+  .gk-guru-mobile-root {
+    display: block;
+    position: relative;
+    z-index: 65;
+  }
+
+  .gk-guru-mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(31, 28, 24, 0.5);
+    backdrop-filter: blur(3px);
+  }
+
+  .gk-guru-mobile-wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+
+  .gk-guru-mobile-panel {
+    width: min(390px, 100vw);
+    height: 100%;
+    background-color: var(--bg-surface);
+    border-left: 2px solid var(--border-ink);
+  }
+
+  .gk-guru-input {
+    font-size: 1rem;
+  }
+}
